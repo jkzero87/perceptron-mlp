@@ -29,3 +29,17 @@ print("Accuracy:", accuracy_score(y_test, y_pred))
 print("ROC AUC:", roc_auc_score(y_test, y_proba))
 print("\nMatriz de Confusión:\n", confusion_matrix(y_test, y_pred))
 print("\nReporte de Clasificación:\n", classification_report(y_test, y_pred))
+
+# Comparación con un modelo más simple: Regresión Logística
+from sklearn.linear_model import LogisticRegression
+
+log_reg = LogisticRegression(random_state=42)
+log_reg.fit(X_train_scaled, y_train)
+y_pred_lr = log_reg.predict(X_test_scaled)
+y_proba_lr = log_reg.predict_proba(X_test_scaled)[:, 1]
+
+print("\n--- Regresión Logística (modelo simple) ---")
+print("Accuracy:", accuracy_score(y_test, y_pred_lr))
+print("ROC AUC:", roc_auc_score(y_test, y_proba_lr))
+print("\nMatriz de Confusión:\n", confusion_matrix(y_test, y_pred_lr))
+print("\nReporte de Clasificación:\n", classification_report(y_test, y_pred_lr))
