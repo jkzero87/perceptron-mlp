@@ -1,9 +1,8 @@
-import numpy as np
-import pandas as pd
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_auc_score
 
 # Generación de datos sintéticos
@@ -31,8 +30,6 @@ print("\nMatriz de Confusión:\n", confusion_matrix(y_test, y_pred))
 print("\nReporte de Clasificación:\n", classification_report(y_test, y_pred))
 
 # Comparación con un modelo más simple: Regresión Logística
-from sklearn.linear_model import LogisticRegression
-
 log_reg = LogisticRegression(random_state=42)
 log_reg.fit(X_train_scaled, y_train)
 y_pred_lr = log_reg.predict(X_test_scaled)
